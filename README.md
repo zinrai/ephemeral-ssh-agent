@@ -5,12 +5,12 @@ holds the given keys, and dies when the command exits.
 
 ## Background
 
-An agent started from a shell rc file lives per terminal and outlives the
-terminal that started it. Keychain manages the agent instead: it records the
-connection details to a file and shares one agent across sessions.
+An agent started with `eval "$(ssh-agent -s)"`, by hand or from a shell rc
+file, outlives the shell that started it. It is easy to forget that one is
+already running and start another, so agents pile up.
 
-ephemeral-ssh-agent does not manage the agent. It belongs to one command and
-dies with it.
+ephemeral-ssh-agent does not keep or share an agent. It starts one for a
+single command, and the agent dies with it.
 
 ## Usage
 
